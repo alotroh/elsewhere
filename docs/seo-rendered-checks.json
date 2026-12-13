@@ -1,0 +1,128 @@
+{
+  "url": "https://deployment-not-configured.invalid/",
+  "source": "file",
+  "status_code": null,
+  "headers_available": false,
+  "facts": {
+    "title": "ELSEWHERE \u2014 Collection 001 \u00b7 Beyond the Familiar",
+    "title_length": 48,
+    "title_count": 1,
+    "meta_description": "ELSEWHERE. Collection 001. Beyond the familiar: an editorial exploration of silhouette, stillness and a new perspective. Step into the world of ELSEWHERE.",
+    "meta_description_length": 154,
+    "h1": [
+      "ELSEWHERE"
+    ],
+    "h1_count": 1,
+    "heading_level_skips": 0,
+    "template_heading_level_skips": 0,
+    "canonical": null,
+    "canonical_status": "missing",
+    "canonical_note": null,
+    "meta_robots": "robots: noindex, nofollow",
+    "x_robots_tag": null,
+    "x_robots_other_agents": [],
+    "hreflang_count": 0,
+    "lang": "en",
+    "has_doctype": true,
+    "meta_charset": "utf-8",
+    "header_charset": null,
+    "has_viewport": true,
+    "images": {
+      "total": 2,
+      "missing_alt": 0,
+      "empty_alt": 1,
+      "missing_dimensions": 0,
+      "first_image_lazy": false
+    },
+    "links": {
+      "total": 0,
+      "without_text": 0,
+      "generic_anchor": 0,
+      "http_on_https": 0
+    },
+    "mixed_content": 0,
+    "url": {
+      "length": 42,
+      "query_params": []
+    },
+    "html_bytes": 12611,
+    "dom": {
+      "nodes": 70,
+      "max_depth": 10,
+      "max_children": 20,
+      "widest_element": "head"
+    },
+    "open_graph": {
+      "og:type": "website",
+      "og:title": "ELSEWHERE \u2014 Collection 001",
+      "og:description": "Beyond the familiar. Discover the world of ELSEWHERE.",
+      "og:image": "/assets/hero-base.jpeg",
+      "og:image:alt": "Man in a dark brown coat standing on reflective water beneath a blue sky."
+    },
+    "jsonld_blocks": 1,
+    "jsonld_invalid": 0,
+    "word_count": 21,
+    "words_measured": true,
+    "title_relevance": 1.0,
+    "description_relevance": 0.36
+  },
+  "findings": [
+    {
+      "id": "noindex",
+      "severity": "Critical",
+      "message": "A robots meta tag asks search engines not to index this page. Confirm this is intended.",
+      "evidence": "meta robots: noindex, nofollow"
+    },
+    {
+      "id": "missing-canonical",
+      "severity": "Medium",
+      "message": "The page has no canonical link. Search engines then choose the preferred URL themselves.",
+      "evidence": "no <link rel=\"canonical\"> with an href"
+    },
+    {
+      "id": "nofollow",
+      "severity": "Medium",
+      "message": "The page asks search engines not to follow any of its links. Confirm this is intended.",
+      "evidence": "meta robots: noindex, nofollow"
+    },
+    {
+      "id": "thin-content",
+      "severity": "Medium",
+      "message": "The page has fewer than 200 words of visible body text. Google has no minimum word count, so this is not a ranking rule. Check that the page fully answers what a visitor came for.",
+      "evidence": "21 words of visible body text"
+    }
+  ],
+  "not_checked": [
+    {
+      "id": "noindex-header",
+      "reason": "no response headers were supplied"
+    },
+    {
+      "id": "charset-mismatch",
+      "reason": "no response headers were supplied"
+    }
+  ],
+  "thresholds": {
+    "title_min_chars": 30,
+    "title_max_chars": 60,
+    "meta_description_min_chars": 120,
+    "meta_description_max_chars": 160,
+    "url_max_chars": 100,
+    "html_max_bytes": 2000000,
+    "thin_content_min_words": 200,
+    "dom_max_depth": 32,
+    "dom_max_children": 60,
+    "title_relevance_min": 0.3,
+    "description_relevance_min": 0.2,
+    "relevance_min_words": 50,
+    "evidence_max_chars": 200
+  },
+  "summary": {
+    "Critical": 1,
+    "High": 0,
+    "Medium": 3,
+    "Low": 0,
+    "total": 4,
+    "checks_run": 45
+  }
+}

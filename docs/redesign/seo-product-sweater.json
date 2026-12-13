@@ -1,0 +1,128 @@
+{
+  "url": "https://elsewhere.invalid/product/sweater",
+  "source": "file",
+  "status_code": null,
+  "headers_available": false,
+  "facts": {
+    "title": "\u0412\u043e\u0434\u043e\u043b\u0430\u0437\u043a\u0430 \u2014 \u043a\u043e\u043b\u043b\u0435\u043a\u0446\u0438\u044f 001 | ELSEWHERE",
+    "title_length": 37,
+    "title_count": 1,
+    "meta_description": "\u0412\u044f\u0437\u0430\u043d\u0430\u044f \u0432\u043e\u0434\u043e\u043b\u0430\u0437\u043a\u0430 \u0448\u043e\u043a\u043e\u043b\u0430\u0434\u043d\u043e\u0433\u043e \u0446\u0432\u0435\u0442\u0430 \u0441 \u0432\u044b\u0441\u043e\u043a\u0438\u043c \u0432\u043e\u0440\u043e\u0442\u043e\u043c.",
+    "meta_description_length": 54,
+    "h1": [
+      "\u0412\u043e\u0434\u043e\u043b\u0430\u0437\u043a\u0430"
+    ],
+    "h1_count": 1,
+    "heading_level_skips": 0,
+    "template_heading_level_skips": 0,
+    "canonical": null,
+    "canonical_status": "missing",
+    "canonical_note": null,
+    "meta_robots": "robots: noindex, nofollow",
+    "x_robots_tag": null,
+    "x_robots_other_agents": [],
+    "hreflang_count": 0,
+    "lang": "ru",
+    "has_doctype": true,
+    "meta_charset": "utf-8",
+    "header_charset": null,
+    "has_viewport": true,
+    "images": {
+      "total": 1,
+      "missing_alt": 0,
+      "empty_alt": 0,
+      "missing_dimensions": 0,
+      "first_image_lazy": false
+    },
+    "links": {
+      "total": 1,
+      "without_text": 0,
+      "generic_anchor": 0,
+      "http_on_https": 0
+    },
+    "mixed_content": 0,
+    "url": {
+      "length": 41,
+      "query_params": []
+    },
+    "html_bytes": 2075,
+    "dom": {
+      "nodes": 27,
+      "max_depth": 5,
+      "max_children": 17,
+      "widest_element": "head"
+    },
+    "open_graph": {
+      "og:type": "website",
+      "og:title": "\u0412\u043e\u0434\u043e\u043b\u0430\u0437\u043a\u0430 \u2014 \u043a\u043e\u043b\u043b\u0435\u043a\u0446\u0438\u044f 001 | ELSEWHERE",
+      "og:description": "\u0412\u044f\u0437\u0430\u043d\u0430\u044f \u0432\u043e\u0434\u043e\u043b\u0430\u0437\u043a\u0430 \u0448\u043e\u043a\u043e\u043b\u0430\u0434\u043d\u043e\u0433\u043e \u0446\u0432\u0435\u0442\u0430 \u0441 \u0432\u044b\u0441\u043e\u043a\u0438\u043c \u0432\u043e\u0440\u043e\u0442\u043e\u043c.",
+      "og:image": "/assets/shop/sweater/0.webp",
+      "og:image:alt": "\u0412\u043e\u0434\u043e\u043b\u0430\u0437\u043a\u0430"
+    },
+    "jsonld_blocks": 1,
+    "jsonld_invalid": 0,
+    "word_count": 12,
+    "words_measured": true,
+    "title_relevance": 0.67,
+    "description_relevance": 1.0
+  },
+  "findings": [
+    {
+      "id": "noindex",
+      "severity": "Critical",
+      "message": "A robots meta tag asks search engines not to index this page. Confirm this is intended.",
+      "evidence": "meta robots: noindex, nofollow"
+    },
+    {
+      "id": "missing-canonical",
+      "severity": "Medium",
+      "message": "The page has no canonical link. Search engines then choose the preferred URL themselves.",
+      "evidence": "no <link rel=\"canonical\"> with an href"
+    },
+    {
+      "id": "nofollow",
+      "severity": "Medium",
+      "message": "The page asks search engines not to follow any of its links. Confirm this is intended.",
+      "evidence": "meta robots: noindex, nofollow"
+    },
+    {
+      "id": "thin-content",
+      "severity": "Medium",
+      "message": "The page has fewer than 200 words of visible body text. Google has no minimum word count, so this is not a ranking rule. Check that the page fully answers what a visitor came for.",
+      "evidence": "12 words of visible body text"
+    }
+  ],
+  "not_checked": [
+    {
+      "id": "noindex-header",
+      "reason": "no response headers were supplied"
+    },
+    {
+      "id": "charset-mismatch",
+      "reason": "no response headers were supplied"
+    }
+  ],
+  "thresholds": {
+    "title_min_chars": 30,
+    "title_max_chars": 60,
+    "meta_description_min_chars": 120,
+    "meta_description_max_chars": 160,
+    "url_max_chars": 100,
+    "html_max_bytes": 2000000,
+    "thin_content_min_words": 200,
+    "dom_max_depth": 32,
+    "dom_max_children": 60,
+    "title_relevance_min": 0.3,
+    "description_relevance_min": 0.2,
+    "relevance_min_words": 50,
+    "evidence_max_chars": 200
+  },
+  "summary": {
+    "Critical": 1,
+    "High": 0,
+    "Medium": 3,
+    "Low": 0,
+    "total": 4,
+    "checks_run": 45
+  }
+}

@@ -1,0 +1,115 @@
+.scroll-track.living-track { height: 290svh; }
+.living-track .stage { background: #101719; }
+.hud[data-hero=true] { visibility: hidden; }
+.living-track .cinema[inert],
+.living-track .cinema-cue:disabled { visibility: hidden; }
+
+.living-hero {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  overflow: hidden;
+  isolation: isolate;
+  background: #536d81;
+  --look-x: 0;
+  --look-y: 0;
+  --chair-left: 52.6%;
+  --chair-floor: 92.5%;
+  --chair-height: 82%;
+}
+.living-hero img { display: block; position: absolute; pointer-events: none; }
+.living-ground {
+  top: -1%;
+  left: -3%;
+  width: 106%;
+  height: 127%;
+  transform: translate3d(calc(var(--look-x) * -3px), calc(var(--look-y) * -2px), 0);
+  filter: brightness(.9) saturate(.77);
+}
+.living-clouds {
+  inset: 1% auto auto -5%;
+  width: 110%;
+  height: 81%;
+  opacity: .8;
+  filter: brightness(.88) saturate(.62);
+  mask-image: linear-gradient(transparent, #000 16%, #000 72%, transparent 98%);
+  transform: translate3d(calc(var(--look-x) * -10px), calc(var(--look-y) * -6px), 0);
+  animation: living-clouds 94s ease-in-out infinite alternate;
+}
+.living-linen { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.living-subject {
+  position: absolute;
+  bottom: calc(100% - var(--chair-floor));
+  left: var(--chair-left);
+  height: var(--chair-height);
+  aspect-ratio: 1199 / 1312;
+  transform: translate3d(calc(-50% + var(--look-x) * 13px), calc(var(--look-y) * 9px), 0);
+  pointer-events: none;
+}
+.living-chair, .living-reflection { width: 100%; height: 100%; }
+.living-chair { inset: 0; filter: brightness(.94) saturate(.87) contrast(1.04); }
+.living-shadow {
+  position: absolute;
+  inset: auto -11% -1.2% -10%;
+  height: 7%;
+  background: radial-gradient(ellipse, #262019b8 0%, #312c2352 43%, transparent 72%);
+  transform: skewX(-17deg);
+}
+.living-water {
+  position: absolute;
+  inset: 87% -13% -7% 9%;
+  background: linear-gradient(169deg, #71685b, #4a5759 62%, #63808e);
+  opacity: .77;
+  mask-image: radial-gradient(ellipse 52% 46% at 63% 65%, #000 48%, #000b 65%, transparent 100%);
+  transform: translateX(calc(var(--look-x) * 6px));
+}
+.living-reflection {
+  top: 100%;
+  transform: translateY(46%) scaleY(-.46) skewX(-3deg);
+  transform-origin: center top;
+  opacity: .6;
+  filter: blur(1px) brightness(.77) saturate(.69);
+  mask-image: linear-gradient(transparent 62%, #0008 79%, #000);
+  animation: living-water 7s ease-in-out infinite alternate;
+}
+.living-impact {
+  position: absolute;
+  left: calc(var(--chair-left) + 10%);
+  top: calc(var(--chair-floor) + 2%);
+  width: min(27vw, 460px);
+  transform: translate3d(calc(-50% + var(--look-x) * 9px), calc(var(--look-y) * 6px), 0);
+  pointer-events: none;
+}
+.living-drop {
+  width: 6px;
+  height: 16px;
+  left: 50%;
+  bottom: 0;
+  opacity: 0;
+  animation: living-drop 12s linear infinite;
+}
+.living-ring { width: 100%; top: 0; opacity: 0; animation: living-ring 12s ease-out infinite; }
+.living-hero[data-active=false] img { animation-play-state: paused; }
+@keyframes living-clouds { to { translate: 3% -1%; } }
+@keyframes living-water { to { transform: translateY(47%) scaleY(-.47) skewX(-4deg); } }
+@keyframes living-drop {
+  0%, 62%, 67%, 100% { opacity: 0; }
+  63% { opacity: .75; transform: translateY(-38px); }
+  66% { opacity: .85; transform: translateY(3px); }
+}
+@keyframes living-ring {
+  0%, 65%, 91%, 100% { opacity: 0; transform: translateY(-50%) scale(.12, .09); }
+  68% { opacity: .65; }
+  90% { opacity: 0; transform: translateY(-50%) scale(1.23, .6); }
+}
+@media (max-width: 767px), (max-aspect-ratio: 4/5) {
+  .living-hero { --chair-left: 52%; --chair-floor: 86%; --chair-height: min(70%, 101vw); }
+  .living-ground { left: -39%; width: 178%; height: 114%; }
+  .living-clouds { left: -37%; width: 174%; height: 67%; }
+  .living-water { inset: 76% -45% -4% -28%; }
+  .living-impact { width: 54vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .living-hero img { animation: none; }
+}
+.living-layer { position: absolute; inset: 0; z-index: 15; }

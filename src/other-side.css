@@ -1,0 +1,128 @@
+.scroll-track.other-track { height: 307svh; }
+.other-track .stage { background: #101719; }
+.hud[data-hero=true] { visibility: hidden; }
+.other-track .cinema[inert],
+.other-track .cinema-cue:disabled { visibility: hidden; }
+.other-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  overflow: hidden;
+  background: #263445;
+}
+.other-side, .other-camera { position: absolute; inset: 0; }
+.hero-photograph {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: max(104vw, 169.84svh);
+  aspect-ratio: 1602 / 981;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  isolation: isolate;
+}
+.other-camera {
+  transform: scale(var(--editorial-scale, 1));
+  background: #61788e;
+}
+.hero-day, .hero-desert { display: block; width: 100%; height: 100%; }
+.hero-olive {
+  position: absolute;
+  left: -3%;
+  bottom: 24%;
+  width: 49%;
+  height: auto;
+  pointer-events: none;
+}
+.hero-water {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  pointer-events: none;
+}
+.hero-water[data-ready=true] { visibility: visible; }
+.hero-contact-shadows {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  background:
+    radial-gradient(ellipse 9.5% 1.45% at 21% 75%, #2e281fca, #463a2b72 57%, transparent 100%),
+    radial-gradient(ellipse 16% 2.1% at 30% 76.2%, #39333485, #554c4d48 55%, transparent 100%);
+}
+.hero-night-defs { position: absolute; pointer-events: none; }
+.hero-night { display: none; }
+@media (min-width: 768px) and (min-aspect-ratio: 4/5) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-night {
+    --night-photo: url('/assets/elsewhere-mirror-night.webp');
+    position: absolute;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+    background: var(--night-photo) center / 100% 100% no-repeat;
+  }
+  /* Match the four corners of the mirror and feather into the full night frame at its edges. */
+  .hero-night-aligned {
+    position: absolute;
+    inset: 5.1% 1.65% 5.3% 1.65%;
+    background: var(--night-photo) center / 100% 100% no-repeat;
+    mask-image: linear-gradient(transparent, #000 2.8%, #000 97%, transparent);
+  }
+  /* Sample the clean sky above the printed lettering from the same night photo. */
+  .hero-night-sky {
+    position: absolute;
+    left: 4.1%;
+    top: 7.06%;
+    width: 41.04%;
+    height: 12.75%;
+    background: var(--night-photo) 6.96% .79% / 243.68% 1555.74% no-repeat;
+    mask-image: linear-gradient(to right, transparent, #000 3%, #000 96%, transparent),
+      linear-gradient(transparent, #000 12%, #000 80%, transparent);
+    mask-composite: intersect;
+  }
+}
+.other-track .stage[data-editorial=opening] > .shop-grid {
+  z-index: 20;
+  clip-path: inset(var(--sheet-top, 100%) 0 0);
+  background: #fff;
+}
+.other-track .stage[data-editorial=opening] > .shop-grid .shop-tile {
+  clip-path: inset(var(--portrait-top, 100%) 0 0);
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+.other-track .shop-tile:nth-child(1) { --portrait-top: var(--portrait-1); }
+.other-track .shop-tile:nth-child(2) { --portrait-top: var(--portrait-2); }
+.other-track .shop-tile:nth-child(3) { --portrait-top: var(--portrait-3); }
+.other-track .shop-tile:nth-child(4) { --portrait-top: var(--portrait-4); }
+@media (max-width: 767px), (max-aspect-ratio: 4/5) {
+  .scroll-track.other-track { height: 298svh; }
+  .hero-photograph {
+    inset: 0;
+    width: 100%;
+    aspect-ratio: auto;
+    transform: none;
+  }
+  .hero-desert { object-fit: cover; object-position: 82% center; }
+  .hero-contact-shadows { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-track.other-track { height: 285svh; }
+
+}
+
+.hero-wordmark {
+  position: absolute;
+  top: 5%;
+  left: 2.2%;
+  width: min(45vw, 880px);
+  margin: 0;
+  pointer-events: none;
+}
+.hero-wordmark img { display: block; width: 100%; height: auto; }
+@media (max-width: 767px), (max-aspect-ratio: 4/5) {
+  .hero-wordmark { top: 12%; left: 50%; width: min(86vw, 560px); translate: -50% 0; }
+}
+

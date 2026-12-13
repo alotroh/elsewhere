@@ -1,0 +1,8 @@
+{
+  "fixture": "synthetic glTF served in memory, not a real collection asset",
+  "loaded": true,
+  "rotatesAfterExit": true,
+  "reducedMotionStopsRotation": true,
+  "hiddenStopsRotation": true,
+  "errors": []
+}

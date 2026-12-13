@@ -1,0 +1,23 @@
+{
+  "intactPhotoAnd3DTitle": true,
+  "desktopNoOverflow": true,
+  "hiDPI": true,
+  "endpoint": {
+    "progress": "1.0000",
+    "gpu": "paused",
+    "ready": "true"
+  },
+  "collectionAfterExit": true,
+  "reverse": {
+    "progress": "0.0000",
+    "gpu": "active",
+    "ready": "true"
+  },
+  "menuEscape": true,
+  "bag": true,
+  "mobileNoOverflow": true,
+  "reducedNoGPU": true,
+  "reducedReverse": true,
+  "motionPreferenceRestored": true,
+  "consoleErrors": []
+}

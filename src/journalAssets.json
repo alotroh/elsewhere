@@ -1,0 +1,308 @@
+{
+  "01-cover/texture-cover.webp": {
+    "description": "Текстурная обложка ELSEWHERE",
+    "width": 940,
+    "height": 1672,
+    "variants": [
+      480,
+      880
+    ]
+  },
+  "01-cover/printed-lookbook.webp": {
+    "description": "Фото печатного лукбука",
+    "width": 941,
+    "height": 1672,
+    "variants": [
+      480,
+      880
+    ]
+  },
+  "02-solitude/mountain-wide.webp": {
+    "description": "Модель у горного озера",
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      480,
+      880,
+      1360
+    ]
+  },
+  "02-solitude/mountain-portrait.webp": {
+    "description": "Портрет модели в пальто в горах",
+    "width": 941,
+    "height": 1672,
+    "variants": [
+      480,
+      880
+    ]
+  },
+  "02-solitude/mountain-full-look.webp": {
+    "description": "Модель в длинном пальто на горном склоне",
+    "width": 940,
+    "height": 1672,
+    "variants": [
+      480,
+      880
+    ]
+  },
+  "02-solitude/lookbook-spread.webp": {
+    "description": "Готовый многокадровый разворот лукбука",
+    "width": 1536,
+    "height": 1024,
+    "variants": [
+      480,
+      880,
+      1360
+    ]
+  },
+  "03-instinct/jungle-portrait.webp": {
+    "description": "Модель в светлой рубашке в джунглях",
+    "width": 1024,
+    "height": 1536,
+    "variants": [
+      480,
+      880
+    ]
+  },
+  "03-instinct/behind-the-scenes.webp": {
+    "description": "Модель и фотограф на съёмке",
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      480,
+      880,
+      1360
+    ]
+  },
+  "03-instinct/jungle-wide.webp": {
+    "description": "Общий план съёмочной площадки",
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      480,
+      880,
+      1360
+    ]
+  },
+  "04-origin/cave-portrait.webp": {
+    "description": "Портрет в пещере",
+    "width": 1024,
+    "height": 1536,
+    "variants": [
+      480,
+      880
+    ]
+  },
+  "04-origin/coat-detail.webp": {
+    "description": "Крупный план пальто",
+    "width": 941,
+    "height": 1672,
+    "variants": [
+      480,
+      880
+    ]
+  },
+  "04-origin/knit-detail.webp": {
+    "description": "Фактура коричневой водолазки",
+    "width": 1086,
+    "height": 1448,
+    "variants": [
+      480,
+      880
+    ]
+  },
+  "04-origin/shirt-detail.webp": {
+    "description": "Фактура светлой рубашки",
+    "width": 1536,
+    "height": 1024,
+    "variants": [
+      480,
+      880,
+      1360
+    ]
+  },
+  "04-origin/trousers-detail.webp": {
+    "description": "Фактура и складки тёмных брюк",
+    "width": 1024,
+    "height": 1536,
+    "variants": [
+      480,
+      880
+    ]
+  },
+  "05-shop/highland-coat.webp": {
+    "description": "Пальто на белом фоне",
+    "width": 1024,
+    "height": 1536,
+    "variants": [
+      480,
+      880
+    ]
+  },
+  "05-shop/terrain-knit.webp": {
+    "description": "Водолазка на белом фоне",
+    "width": 1024,
+    "height": 1536,
+    "variants": [
+      480,
+      880
+    ]
+  },
+  "05-shop/origin-shirt.webp": {
+    "description": "Рубашка на белом фоне",
+    "width": 1024,
+    "height": 1536,
+    "variants": [
+      480,
+      880
+    ]
+  },
+  "05-shop/form-trousers.webp": {
+    "description": "Брюки на белом фоне",
+    "width": 1024,
+    "height": 1536,
+    "variants": [
+      480,
+      880
+    ]
+  },
+  "06-social/mountain-poster.webp": {
+    "description": "Вертикальный горный постер",
+    "width": 1122,
+    "height": 1402,
+    "variants": [
+      480,
+      880
+    ]
+  },
+  "06-social/portrait-poster.webp": {
+    "description": "Монохромный портретный постер",
+    "width": 1122,
+    "height": 1402,
+    "variants": [
+      480,
+      880
+    ]
+  },
+  "06-social/architecture-poster.webp": {
+    "description": "Постер в архитектурном пространстве",
+    "width": 1122,
+    "height": 1402,
+    "variants": [
+      480,
+      880
+    ]
+  },
+  "06-social/cafe-poster.webp": {
+    "description": "Постер в кафе",
+    "width": 1122,
+    "height": 1402,
+    "variants": [
+      480,
+      880
+    ]
+  },
+  "06-social/material-poster.webp": {
+    "description": "Постер с фактурой ткани",
+    "width": 1122,
+    "height": 1402,
+    "variants": [
+      480,
+      880
+    ]
+  },
+  "06-social/mountain-landscape-poster.webp": {
+    "description": "Горизонтальный рекламный постер",
+    "width": 1536,
+    "height": 1024,
+    "variants": [
+      480,
+      880,
+      1360
+    ]
+  },
+  "07-mascot/mascot-standing.webp": {
+    "description": "Маскот в полный рост",
+    "width": 1024,
+    "height": 1536,
+    "variants": [
+      480,
+      880
+    ]
+  },
+  "07-mascot/mascot-seated.webp": {
+    "description": "Сидящий маскот",
+    "width": 1122,
+    "height": 1402,
+    "variants": [
+      480,
+      880
+    ]
+  },
+  "07-mascot/mascot-portrait.webp": {
+    "description": "Крупный портрет маскота",
+    "width": 1122,
+    "height": 1402,
+    "variants": [
+      480,
+      880
+    ]
+  },
+  "07-mascot/miniature-world.webp": {
+    "description": "Плюшевые персонажи в горном мире",
+    "width": 940,
+    "height": 1672,
+    "variants": [
+      480,
+      880
+    ]
+  },
+  "02-solitude/mountain-motion.mp4": {
+    "description": "Короткий вертикальный ролик с моделью в горах",
+    "poster": "02-solitude/mountain-motion-poster.webp",
+    "width": 720,
+    "height": 1280,
+    "duration": 10.03
+  },
+  "03-instinct/jungle-motion.mp4": {
+    "description": "Короткий ролик со съёмочной площадки в джунглях",
+    "poster": "03-instinct/jungle-motion-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "duration": 10.03
+  },
+  "04-origin/field-notes-motion.mp4": {
+    "description": "Монтаж нескольких природных локаций, включая пещеру",
+    "poster": "04-origin/field-notes-motion-poster.webp",
+    "width": 1280,
+    "height": 720,
+    "duration": 10.03
+  },
+  "07-mascot/miniature-motion.mp4": {
+    "description": "Короткий вертикальный ролик с плюшевыми персонажами",
+    "poster": "07-mascot/miniature-motion-poster.webp",
+    "width": 720,
+    "height": 1280,
+    "duration": 10.03
+  },
+  "02-solitude/mountain-motion-poster.webp": {
+    "width": 720,
+    "height": 1280,
+    "description": "Короткий вертикальный ролик с моделью в горах"
+  },
+  "03-instinct/jungle-motion-poster.webp": {
+    "width": 1280,
+    "height": 720,
+    "description": "Короткий ролик со съёмочной площадки в джунглях"
+  },
+  "04-origin/field-notes-motion-poster.webp": {
+    "width": 1280,
+    "height": 720,
+    "description": "Монтаж нескольких природных локаций, включая пещеру"
+  },
+  "07-mascot/miniature-motion-poster.webp": {
+    "width": 720,
+    "height": 1280,
+    "description": "Короткий вертикальный ролик с плюшевыми персонажами"
+  }
+}

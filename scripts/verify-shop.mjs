@@ -1,0 +1,90 @@
+import { chromium } from '@playwright/test';
+import assert from 'node:assert/strict';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+
+const browser = await chromium.launch({ channel: 'chrome' });
+const base = process.env.TEST_URL || 'http://127.0.0.1:5173/';
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(new URL('/collection', base).href);
+  const tiles = page.locator('.shop-tile');
+  assert.equal(await tiles.count(), 4);
+  await page.waitForFunction(() => [...document.querySelectorAll('.shop-tile video')].every(video =>
+    video.muted && video.loop && !video.paused && video.currentTime > 0));
+  await page.screenshot({path:join(tmpdir(), 'elsewhere-shop-desktop.png')});
+  for (const tile of await tiles.all()) {
+    await tile.hover();
+    const cue = tile.locator('.shop-tile-cursor');
+    await page.waitForFunction(element => getComputedStyle(element).opacity === '1', await cue.elementHandle());
+    assert.equal(await tile.locator('img').count(), 0);
+    assert.equal(await tile.locator('video').evaluate(video => video.paused), false);
+  }
+  await tiles.first().click();
+  await page.waitForURL('**/product/coat');
+  assert.equal(await page.locator('h1').innerText(), 'Пальто');
+  assert.equal(await page.locator('.gallery-thumbnails button').count(), 4);
+  await page.getByRole('button', {name:'Фото 3',exact:true}).click();
+  assert.equal(await page.locator('.gallery-image img').getAttribute('alt'), 'Пальто, фото 3');
+  await page.getByRole('button', {name:'Увеличить фотографию',exact:true}).click();
+  assert.ok(await page.locator('.gallery-modal').evaluate(dialog => dialog.open));
+  await page.getByRole('button', {name:'Увеличить ещё',exact:true}).click();
+  assert.equal(await page.locator('.gallery-zoom-scroll').getAttribute('data-enlarged'), 'true');
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', {name:'Фото 1',exact:true}).click();
+  await page.getByRole('button', {name:'В избранное',exact:true}).click();
+  await page.getByRole('button', {name:'В корзину',exact:true}).click();
+  const bag = page.locator('.shop-drawer');
+  await bag.getByText('До рубашки в подарок', {exact:false}).waitFor();
+  await bag.getByRole('button', {name:'Добавить в корзину: Брюки'}).click();
+  assert.match(await bag.locator('.gift-progress strong').innerText(), /3\s000/);
+  await bag.getByRole('button', {name:'Добавить в корзину: Водолазка'}).click();
+  assert.equal(await bag.locator('.shop-gift').count(), 1);
+  assert.match(await bag.locator('.shop-total').innerText(), /31\s000/);
+  assert.equal(await bag.locator('.shop-recommendations article').count(), 0);
+  await bag.getByRole('button', {name:'Проверить демо-заказ'}).click();
+  await bag.getByRole('status').waitFor();
+  await bag.getByRole('button', {name:'Уменьшить количество: Водолазка'}).click();
+  assert.equal(await bag.locator('.shop-gift').count(), 0);
+  await page.keyboard.press('Escape');
+  await page.reload();
+  await page.getByRole('button', {name:'Избранное (1)'}).click();
+  assert.equal(await bag.locator('.shop-line').count(), 1);
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', {name:'Корзина (2)'}).click();
+  assert.match(await bag.locator('.shop-total').innerText(), /22\s000/);
+  await page.keyboard.press('Escape');
+  await page.screenshot({path:join(tmpdir(), 'elsewhere-product-desktop.png')});
+
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(new URL('/collection', base).href);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.screenshot({path:join(tmpdir(), 'elsewhere-shop-mobile.png')});
+  await tiles.last().click();
+  await page.waitForURL('**/product/sweater');
+  const action = await page.getByRole('button', {name:'В корзину',exact:true}).boundingBox();
+  assert.ok(action && action.y >= 0 && action.y + action.height <= 844);
+  const touchPage = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await touchPage.goto(new URL('/product/trousers#view-4', base).href);
+  assert.equal(await touchPage.locator('.gallery-image img').getAttribute('alt'), 'Брюки, фото 4');
+  const touch = await touchPage.context().newCDPSession(touchPage);
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 300, y: 270 }] });
+  for (const x of [260, 220, 180, 130, 90]) await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: 270 }] });
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await touchPage.waitForFunction(() => document.querySelector('.gallery-image img').alt === 'Брюки, фото 5');
+  assert.equal(await touchPage.locator('.gallery-modal').evaluate(dialog => dialog.open), false);
+  await touchPage.getByRole('button', { name: 'Открыть меню', exact: true }).tap();
+  assert.ok(await touchPage.locator('.shop-menu').evaluate(dialog => dialog.open));
+  await touchPage.getByRole('button', { name: 'Закрыть меню', exact: true }).tap();
+  await touchPage.getByRole('button', { name: 'В корзину', exact: true }).tap();
+  await touchPage.getByRole('button', { name: 'Удалить: Брюки', exact: true }).tap();
+  assert.equal(await touchPage.locator('.shop-line').count(), 0);
+  await touchPage.locator('.shop-empty').waitFor();
+  await touchPage.close();
+  assert.deepEqual(errors, []);
+  console.log('PASS: video loops, cursor cue, product routes, thumbnail gallery, zoom, favorites, cart, gift and mobile.');
+} finally {
+  await browser.close();
+}

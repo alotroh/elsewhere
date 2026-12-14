@@ -115,8 +115,20 @@ try {
     assert.equal(await grid.evaluate(el => getComputedStyle(el).clipPath), 'none');
     const reveal = page.getByRole('button', { name: 'Смотреть фильм Beyond the Familiar' });
     const film = page.locator('.cinema-screen video');
-    await page.evaluate(() => window.scrollTo(0, document.querySelector('.other-track').offsetHeight - innerHeight));
+    await page.evaluate(() => {
+      const track = document.querySelector('.other-track');
+      const stage = document.querySelector('.stage');
+      window.scrollTo(0, track.offsetHeight - stage.offsetHeight * 1.35);
+    });
     await reveal.waitFor();
+    assert.equal(await page.locator('.stage').getAttribute('data-cinema'), 'opening');
+    assert.ok(await grid.evaluate(el => el.inert));
+    assert.ok(await reveal.evaluate(button => {
+      const bounds = button.getBoundingClientRect();
+      return [.43, .52].every(x => button.contains(document.elementFromPoint(
+        bounds.left + bounds.width * x, bounds.top + bounds.height / 2,
+      )));
+    }), 'The visible spoiler receives clicks even while the cinema is opening');
     assert.ok(await page.locator('.cinema-frame-art').evaluate(async image => {
       await image.decode();
       return image.naturalWidth === 1672;
@@ -126,7 +138,9 @@ try {
     assert.ok(!requests.some(request => /cinema-room\.webp/.test(request)));
     await page.screenshot({ path: join(tmpdir(), `cinema-spoiler-${width}.png`) });
     await reveal.click();
+    assert.equal(new URL(page.url()).pathname, '/');
     await page.waitForFunction(() => document.querySelector('.cinema-screen video').currentTime > 0);
+    await page.waitForFunction(() => document.querySelector('.stage').dataset.cinema === 'open');
     await page.waitForFunction(() => getComputedStyle(document.querySelector('.cinema-spoiler')).opacity === '0');
     assert.equal(await film.getAttribute('src'), '/assets/elsewhere-film.mp4');
     await page.screenshot({ path: join(tmpdir(), `cinema-revealed-${width}.png`) });

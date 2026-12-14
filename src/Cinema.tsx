@@ -5,7 +5,7 @@ const filmUrl = '/assets/elsewhere-film.mp4';
 const posterUrl = '/assets/elsewhere-film-poster.webp';
 const timestamp = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
 
-export function Cinema({ progress }: { progress: React.RefObject<HTMLElement | null> }) {
+export function Cinema({ progress, onReveal }: { progress: React.RefObject<HTMLElement | null>; onReveal: () => void }) {
   const player = useRef<HTMLVideoElement>(null);
   const playbackButton = useRef<HTMLButtonElement>(null);
   const [starting, setStarting] = useState(false);
@@ -65,7 +65,10 @@ export function Cinema({ progress }: { progress: React.RefObject<HTMLElement | n
             onDurationChange={event => { if (Number.isFinite(event.currentTarget.duration)) setDuration(event.currentTarget.duration); }} />
           <div className="cinema-spoiler" aria-hidden="true"><img src={posterUrl} alt="" width="1120" height="630" /></div>
           {(!started || failed) && <button className="cinema-reveal" aria-label="Смотреть фильм Beyond the Familiar" aria-busy={starting}
-            onClick={() => void play()}>{starting ? 'Загрузка…' : failed ? 'Повторить' : 'Клик'}</button>}
+            onClick={() => {
+              void play();
+              onReveal();
+            }}>{starting ? 'Загрузка…' : failed ? 'Повторить' : 'Клик'}</button>}
           {started && !failed && <div className="cinema-controls" role="group" aria-label="Управление фильмом">
             <button ref={playbackButton} type="button" aria-label={playing ? 'Пауза' : 'Продолжить фильм'} onClick={() => {
               if (playing) player.current?.pause();

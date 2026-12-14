@@ -10,8 +10,8 @@
   clip-path: inset(var(--gate-y, 50%) var(--gate-x, 50%));
   opacity: var(--room-light, 0);
 }
-.other-track .stage[data-cinema=opening] .cinema[inert] { visibility: visible; }
 .cinema[inert] { pointer-events: none; }
+.other-track .stage:is([data-cinema=opening], [data-cinema=open]) > .shop-grid { pointer-events: none; }
 .hud[data-film=true] { color: #28231d; }
 .cinema-scene {
   width: min(68vw, 128svh, 1270px);

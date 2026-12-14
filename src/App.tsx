@@ -60,6 +60,7 @@ function Home({ shop, enterCity }: { shop: ReturnType<typeof useShop>; enterCity
   const [collectionVisible, setCollectionVisible] = useState(false);
   const [heroFinished, setHeroFinished] = useState(false);
   const [cinemaOpen, setCinemaOpen] = useState(false);
+  const [cinemaActive, setCinemaActive] = useState(false);
   const [journalOpen, setJournalOpen] = useState(false);
 
 
@@ -113,7 +114,9 @@ function Home({ shop, enterCity }: { shop: ReturnType<typeof useShop>; enterCity
       film.style.setProperty('--gate-y', `${(1 - aperture) * 49.8}%`);
       film.style.setProperty('--room-scale', String(1 + (1 - aperture) * .085));
       film.style.setProperty('--room-light', String(reduced ? p : smooth(.04, .5, p)));
-      film.inert = p < .995;
+      const active = p > 0;
+      film.inert = !active;
+      setCinemaActive(active);
       setCinemaOpen(p >= .995);
       stage.dataset.cinema = p === 0 ? 'off' : p >= .995 ? 'open' : 'opening';
     };
@@ -184,12 +187,12 @@ function Home({ shop, enterCity }: { shop: ReturnType<typeof useShop>; enterCity
     <main>
       <section id="hero" ref={track} className="scroll-track other-track" aria-label="The Other Side">
         <div className={mobile ? 'stage stage-mobile' : 'stage'}>
-          <VideoCollection active={collectionVisible} interactive={heroFinished && !cinemaOpen} />
+          <VideoCollection active={collectionVisible} interactive={heroFinished && !cinemaActive} />
           <div className="other-layer" ref={hero}>
             <OtherSide active={!heroFinished} reduced={reduced} mobile={mobile} />
           </div>
           <button className="cinema-cue" disabled={!heroFinished} onClick={goToFilm}>Смотреть фильм <span aria-hidden="true">↓</span></button>
-          <Cinema progress={cinema} />
+          <Cinema progress={cinema} onReveal={() => { if (!cinemaOpen) goToFilm(); }} />
         </div>
       </section>
       <Journal sectionRef={journal} addToBag={id => { shop.change(id, 1); setPanel('bag'); }} openBag={() => setPanel('bag')} bagCount={shop.count}

@@ -141,6 +141,7 @@ try {
     assert.equal(new URL(page.url()).pathname, '/');
     await page.waitForFunction(() => document.querySelector('.cinema-screen video').currentTime > 0);
     await page.waitForFunction(() => document.querySelector('.stage').dataset.cinema === 'open');
+    await page.waitForFunction(() => !document.documentElement.classList.contains('lenis-smooth'));
     await page.waitForFunction(() => getComputedStyle(document.querySelector('.cinema-spoiler')).opacity === '0');
     assert.equal(await film.getAttribute('src'), '/assets/elsewhere-film.mp4');
     await page.screenshot({ path: join(tmpdir(), `cinema-revealed-${width}.png`) });
